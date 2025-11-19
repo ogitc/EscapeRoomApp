@@ -7,7 +7,6 @@ you're new to CSS they may seem a little complicated, but you can scroll down
 to this section's matching END comment to see page-specific styles.
 ******************************************************************************/
 
-
 /* 
   The style rules specify elements by type and by attributes such as class and ID
   Each section indicates an element or elements, then lists the style properties to apply
@@ -22,8 +21,6 @@ to this section's matching END comment to see page-specific styles.
 
 @import url('https://fonts.googleapis.com/css?family=Fredoka&display=swap');
 
-
-
 /* Our default values set as CSS variables */
 :root {
   --color-bg1: #69F7BE;
@@ -35,14 +32,14 @@ to this section's matching END comment to see page-specific styles.
   --color-bottom: #ffb94a;
   --color-middle: #ffb94a;
   --wrapper-height: 87vh;
-  --image-height: 250px;
-  --image-width: 320px;
+  --image-height: 220px;
+  --image-width: 350px;
   --image-max-height: 500px;
   --image-max-width: 500px;
   --image-margin: 3rem;
   --title-margin: 5rem;
   --color-card-back: #FFFFFF;
-  --color-card-back-font: red;
+  --color-card-back-font: #ffa920;
   --font: 'Fredoka'
 }
 
@@ -101,7 +98,7 @@ to this section's matching END comment to see page-specific styles.
 .footer {
   display: flex;
   justify-content: space-between;
-  margin: 5rem auto 0;
+  margin-top: 15px;
   padding: 1rem 0 0.75rem 0;
   width: 100%;
   flex-wrap: wrap;
@@ -148,8 +145,8 @@ body {
   min-height: var(--wrapper-height);
   display: grid;
   place-items: center;
-  margin: 0 1rem;
-  margin-top: 1rem;
+  /* margin: 0 1rem;
+  margin-top: 1rem; */
 }
 .content {
   display: flex;
@@ -165,7 +162,7 @@ body {
   font-family: var(--font), Arial, sans-serif;
   font-style: normal;
   font-weight: bold;
-  font-size: 40px;
+  font-size: 35px;
   line-height: 250%;
   margin-top: var(--title-margin);
   margin: 0;
@@ -254,7 +251,6 @@ h2 {
   min-height: var(--wrapper-height);
   display: grid;
   place-items: center;
-  margin: 0 1rem;
 }
 
 .hebrew {
@@ -270,7 +266,8 @@ p {
 }
   
 
-.image {
+.front-image, 
+.back-image {
   width: var(--image-width);
   height: var(--image-height);
   max-width: var(--image-max-width);
@@ -279,18 +276,18 @@ p {
   transition: 0.3s;
   border-radius: 10px;
   align-items: center;
-
 }
 
-.image-container {
+.card-container {
   perspective: 1000px; /* Perspective for 3D effect */
 }
 
-.image-card {
+.card {
   position: relative;
   width: var(--image-width);
   height: var(--image-height);
   margin-top: var(--image-margin);
+  margin-bottom: 20px;
   transform-style: preserve-3d; /* Enable 3D transformations */
   transition: transform 0.5s;
   cursor: pointer;
@@ -299,8 +296,8 @@ p {
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 
-.image-front,
-.image-back {
+.card-front,
+.card-back {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -308,7 +305,7 @@ p {
   align-items: center;
 }
 
-.image-back {
+.card-back {
   transform: rotateY(180deg);
   /* display: flex;
   justify-content: center;
@@ -318,14 +315,14 @@ p {
   /* opacity: 0.5; */
 }
 
-.image-back-content {
+.card-back-content {
   position: absolute;
-  background-image: url("https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/Questionmark.jpg?v=1686652865506");
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  filter: blur(1.5px);
+  filter: brightness(0.6);
+  /* filter: blur(1.5px); */
 }
 
 .hint-text {
@@ -336,13 +333,88 @@ p {
   text-align: center;
   padding: 20px;
   font-size: 30px;
-  backdrop-filter: blur(1px);
+  /* backdrop-filter: blur(1px); */
   color: var(--color-card-back-font);
   font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  /* background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)); */
 }
 
-.image-card.flipped {
+.card.flipped {
   transform: rotateY(180deg); /* Rotate the card to show the back side */
 }
 
-  
+/* Placeholder styling */
+.placeholder,
+.placeholder2,
+.placeholder3 {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 1px solid black;
+/*   background: var(--white-color); */
+  text-align: center;
+  font-family: var(--font), Arial, sans-serif;
+  font-size: 30px;
+  margin-right: 5px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+/* Message styling */
+#message {
+  font-family: var(--font), Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.crypto-div {
+  font-size: 25px;
+}
+
+/* Design for each box in the crypto-hint */
+.placeholder:nth-child(1) {  /* Design for letter = "ב" */
+  background-color: #fb89fb;
+}
+
+.placeholder:nth-child(2) {  /* Design for letter = "ו" */
+  background-color: #befea3;
+}
+
+.placeholder:nth-child(3) {  /* Design for letter = "א" */
+  background-color: #fcbaba;
+}
+
+.placeholder:nth-child(4) {  /* Design for letter = "י" */
+  background-color: #ffeccc;
+}
+
+.placeholder2:nth-child(1) {  /* Design for letter = נ" */
+  background-color: #fac160;
+}
+
+.placeholder2:nth-child(2),
+.placeholder3:nth-child(3) {  /* Design for letter = "ע" */
+  background-color: #92c1f7;
+}
+
+.placeholder2:nth-child(3),
+.placeholder3:nth-child(1),
+.placeholder3:nth-child(4) {  /* Design for letter = "ל" */
+  background-color: #70fafc;
+}
+
+.placeholder2:nth-child(4),
+.placeholder3:nth-child(5) {  /* Design for letter = "ה" */
+  background-color: #d0abfe;
+}
+
+.placeholder3:nth-child(2) {  /* Design for letter = "מ" */
+  background-color: #70fd77;
+}

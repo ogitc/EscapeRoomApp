@@ -1,123 +1,121 @@
-/*
-  This is your site JavaScript code - you can add interactivity!
-*/
-
-// Print a message in the browser's dev tools console each time the page loads
-// Use your menus or right-click / control-click and choose "Inspect" > "Console"
-// console.log("Hello 🌎");
-
-// /* 
-// Make the "Click me!" button move when the visitor clicks it:
-// - First add the button to the page by following the steps in the TODO 🚧
-// */
-// const btn = document.querySelector("button"); // Get the button from the page
-// if (btn) { // Detect clicks on the button
-//   btn.onclick = function () {
-//     // The 'dipped' class in style.css changes the appearance on click
-//     btn.classList.toggle("dipped");
-//   };
-// }
-
-
-// // ----- GLITCH STARTER PROJECT HELPER CODE -----
-
-// // Open file when the link in the preview is clicked
-// let goto = (file, line) => {
-//   window.parent.postMessage(
-//     { type: "glitch/go-to-line", payload: { filePath: file, line: line } }, "*"
-//   );
-// };
-// // Get the file opening button from its class name
-// const filer = document.querySelectorAll(".fileopener");
-// filer.forEach((f) => {
-//   f.onclick = () => { goto(f.dataset.file, f.dataset.line); };
-// });
-
-
-
 // JavaScript code for the app
+
+// Places' images
+const homeImage        = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/home_cropped.jpg?v=1686651291035";
+const shukImage        = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/shuk.jpg?v=1686651280952";
+const davidkaImage     = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/Hadavidka.jpg?v=1685350622961";
+const jaffaCenterImage = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/jaffa_center.jpg?v=1686652471103";
+const safraImage       = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/safra.jpg?v=1686651889735";
+const shlomzioImage    = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/shlomzion.jpg?v=1686652096246";
+const atzmautImage     = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/Gan.jpg?v=1686651680091";
+const ymkaImage        = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/ymka.jpg?v=1686651282071";
+const giloImage        = davidkaImage;
+
+// Places' hints
+const homeHint        = "גלגל העזר נשא פרי";
+const shukHint        = "בחנת צליליי בספסלי המלך";
+const davidkaHint     = "מספר אחד במרכז";
+const jaffaCenterHint = "תפנית בעלילה בסיפור בו נתפסנו על חם";
+const safraHint       = "המלכה תהתה על הכלב שהביט מטה";
+const shlomzioHint    = "באופן עצמאי, למדנו להכיר אחת את השני";
+const atzmautHint     = "פום ראקון";
+const ymkaHint        = "פתרי את כתב הסתרים הבא בעזרת גימטריה";
+const giloHint        = davidkaHint;
+
+// Places' names
+const homeName        = "Home";
+const shukName        = "HaShuk";
+const davidkaName     = "HaDavidka";
+const jaffaCenterName = "Jaffa Center";
+const safraName       = "Safra Square";
+const shlomzionName   = "Shlomzion";
+const atzmautName     = "Gan Ha'Atzmaut";
+const ymkaName        = 'YMKA Tower';
+const giloName        = "Gilo";
 
 // Array of famous places, hints, and coordinates
 const places = [
   {
-    name: "Gilo",
+    name: giloName,
     title: "Test",
-    hint: "Test Hint",
+    hint: giloHint,
     latitude: 31.73430243914346,
     longitude: 35.19685981853834,
-    src: "https://cdn.glitch.com/a9975ea6-8949-4bab-addb-8a95021dc2da%2Fillustration.svg?v=1618177344016"
+    src: giloImage
   },
   {
-    name: "Home",
+    name: homeName,
     title: "רמז ראשון",
-    hint: "לכי למקום בו עזרנו להרים עגלה שנפלה למישהי",
+    hint: homeHint,
     latitude: 31.788470632476976,
     longitude: 35.206377815419515,
-    src: "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/home_cropped.jpg?v=1686651291035"
+    src: homeImage
   },
   {
-    name: "HaShuk",
+    name: shukName,
     title: "רמז שני",
-    hint: "לכי למקום בו בחנת את הפלייליסט שלי",
+    hint: shukHint,
     latitude: 31.7857060,
     longitude: 35.2123219,
-    src: "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/shuk.jpg?v=1686651280952"
+    src: shukImage
   },
   {
-    name: "HaDavidka",
+    name: davidkaName,
     title: "רמז שלישי",
-    hint: "לכי למקום בו הכל התחיל",
+    hint: davidkaHint,
     latitude: 31.7849932,
     longitude: 35.2142648,
-    src: "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/Hadavidka.jpg?v=1685350622961"
+    src: davidkaImage
   },
   {
-    name: "Jaffa Center",
+    name: jaffaCenterName,
     title: "רמז רביעי",
-    hint: "לכי למקום בו נתפסנו על חם בפעם הראשונה",
+    hint: jaffaCenterHint,
     latitude: 31.7830071,
     longitude: 35.2181587,
-    src: "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/jaffa_center.jpg?v=1686652471103"
+    src: jaffaCenterImage
   },
   {
-    name: "Safra Square",
+    name: safraName,
     title: "רמז חמישי",
-    hint: "לכי למקום בו עשינו יחד יוגה",
+    hint: safraHint,
     latitude: 31.7798575,
     longitude: 35.2240378,
-    src: "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/safra.jpg?v=1686651889735"
+    src: safraImage
   },
   {
-    name: "Shlomzion - Yoga",
+    name: shlomzionName,
     title: "רמז שישי",
-    hint: "לכי למקום בו שיחקנו את משחק הפתקים והשאלות",
+    hint: shlomzioHint,
     latitude: 31.7793419,
     longitude: 35.2221948,
-    src: "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/shlomzion.jpg?v=1686652096246"
+    src: shlomzioImage
   },
   {
-    name: "Gan Ha'Atzmaut",
+    name: atzmautName,
     title: "רמז שביעי",
-    hint: "לכי למקום בו אמרתי לך שאני אוהב אותך בפעם הראשונה",
+    hint: atzmautHint,
     latitude: 31.7783819,
     longitude: 35.2184223,
-    src: "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/Gan.jpg?v=1686651680091"
+    src: atzmautImage
   },
   {
-    name: "YMKA Tower",
+    name: ymkaName,
     title: "רמז שמיני",
-    hint: "סדרי את המשפט הבא: ",
+    hint: ymkaHint,
     latitude: 31.7743483,
     longitude: 35.2215464,
-    src: "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/ymka.jpg?v=1686651282071"
+    src: ymkaImage
   },
 ];
 
-let lastHint = '';
 let currentHint = 'ברוכה הבאה! בואי נפעיל מיקום ונצא לדרך!';
 let currentImageSRC = "https://cdn.glitch.global/78952961-21c9-451a-ba4e-b88c3ba28aed/Yaeli_img.jpg?v=1685350622961";
-var imageElement = document.querySelector('.image');
-var imageBackElement = document.querySelector('.image-back');
+const imageFrontElement = document.querySelector('.front-image');
+const imageBackElement = document.querySelector('.back-image');
+const card = document.querySelector('.card');
+const hintElement = document.querySelector('.hint-text');
+const cryptoDiv =  document.getElementById('crypto')
 
 // Function to display the hint based on user's location
 function displayHint(position) {
@@ -127,10 +125,14 @@ function displayHint(position) {
   places.forEach(place => {
     const distance = getDistance(userLatitude, userLongitude, place.latitude, place.longitude);
     if (distance < 0.05) { // Adjust the distance threshold as needed
-      imageElement.src = place.src;
-      imageBackElement.style.backgroundImage = 'url(' + place.src + ')';
-      lastHint = currentHint;
+      imageFrontElement.src = place.src;
+      imageBackElement.src = place.src;
       currentHint = place.hint;
+      if (place.name == ymkaName) {
+        cryptoDiv.classList.remove('hidden');
+      } else {
+        cryptoDiv.classList.add('hidden');
+      }
     }
   });
 }
@@ -169,6 +171,62 @@ function incrementProgress() {
   }
 }
 
+let completedIndexes = {'בואי': [], 'נעלה': [], 'למעלה': []};
+let counter = 0;
+
+function handleCharacterInput(event, targetWord, placeholderName) {
+  const inputElement = event.target;
+  const character = inputElement.textContent.trim();
+
+  // Check if the entered character is a Hebrew letter
+  const isHebrewLetter = character.match(/^[\u0590-\u05FF]+$/);
+  const isSpace = character === ' ';
+
+  if (!isHebrewLetter || isSpace) {
+    inputElement.textContent = '';
+    return;
+  } else if (character.length > 1) {
+    inputElement.textContent = character.charAt(0);
+  }
+
+  const placeholders = document.getElementsByClassName(placeholderName);
+  const currentIndex = Array.from(placeholders).indexOf(inputElement);
+  var nextIndex = (currentIndex + 1) % placeholders.length;
+  var nextElement = placeholders[nextIndex];
+  
+  while (nextIndex !== currentIndex) {
+    if (nextElement.getAttribute('contenteditable') === 'true') {
+      nextElement.focus();
+      break;
+    }
+    nextIndex = (nextIndex + 1) % placeholders.length;
+    nextElement = placeholders[nextIndex];
+  }
+
+  Array.from(placeholders).forEach((placeholder, index) => {
+    const enteredChar = placeholder.textContent.trim();
+    if (!completedIndexes[targetWord].includes(index)) {
+      if (enteredChar === targetWord[index]) {
+        placeholder.style.color = 'green';
+        inputElement.setAttribute('contenteditable', 'false');
+        completedIndexes[targetWord].push(index);
+      }
+    }
+  });
+
+  const enteredWord = Array.from(placeholders)
+    .map(placeholder => placeholder.textContent.trim())
+    .join('');
+
+  if (enteredWord === targetWord) {
+    counter += 1;
+  }
+
+  if (counter === Object.keys(completedIndexes).length) {
+    document.getElementById('message').textContent = 'כל הכבוד! 👏 ניצור עוד זיכרון משותף יחד!';
+  }
+}
+
 // Request location and call the displayHint function
 if ("geolocation" in navigator) {
   navigator.geolocation.watchPosition(displayHint);
@@ -177,20 +235,16 @@ if ("geolocation" in navigator) {
 }
 
 
-// flip try
-var imageCard = document.querySelector('.image-card');
-var hintElement = document.querySelector('.hint-text');
-var imageElement = document.querySelector('.image');
-
-imageCard.addEventListener('click', function() {
-  imageCard.classList.toggle('flipped'); // Toggle the 'flipped' class on click
+// flip
+card.addEventListener('click', function() {
+  card.classList.toggle('flipped'); // Toggle the 'flipped' class on click
 
   // Check if the card is flipped or not
-  if (imageCard.classList.contains('flipped')) {
+  if (card.classList.contains('flipped')) {
     // var currentLocation = places[currentIndex];
     // var hint = currentLocation.hint;
     hintElement.textContent = currentHint;
   } else {
-    hintElement.textContent = lastHint;
+    hintElement.textContent = '';
   }
 });
